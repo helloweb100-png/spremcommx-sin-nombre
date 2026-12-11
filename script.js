@@ -524,7 +524,7 @@ const WHATSAPP_NUMBER = "525570870556"; // Único lugar donde vive el número (f
   function lanesCollect() {
     $$('.g-card').forEach(c => {
       const i = +c.dataset.i, im = $('img', c);
-      gItems[i] = { src: im.getAttribute('src'), alt: im.alt, cap: im.alt };
+      const gc = $('.g-cap', c); gItems[i] = { src: im.getAttribute('src'), alt: im.alt, cap: gc ? gc.textContent.trim() : im.alt };
     });
   }
   function setupLanes() {
